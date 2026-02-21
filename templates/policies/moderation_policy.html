@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Moderation Policy{% endblock %}
+
+{% block content %}
+<section class="py-3">
+    <h2>Moderation & Reporting Policy</h2>
+    <p class="text-muted">How content is reviewed and how reports are handled.</p>
+
+    <div class="card border-0 shadow-sm mt-3">
+        <div class="card-body">
+            <h3 class="h5">Place submissions</h3>
+            <p>New places are submitted as <strong>Pending Review</strong> and reviewed by admins before being publicly listed.</p>
+
+            <h3 class="h5 mt-4">Review reports</h3>
+            <p>Users can report reviews. Reports are queued with status <strong>Pending</strong>, then marked <strong>Upheld</strong> or <strong>Dismissed</strong> by admins.</p>
+
+            <h3 class="h5 mt-4">If a report is upheld</h3>
+            <ul>
+                <li>The review can be hidden from public view.</li>
+                <li>Contributor trust points may be reduced.</li>
+                <li>Repeated upheld reports may trigger review posting restrictions.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

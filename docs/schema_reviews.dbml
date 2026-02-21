@@ -1,0 +1,58 @@
+// Reviews and Moderation (simplified)
+
+Table auth_user {
+  id int [pk]
+  username varchar
+  email varchar
+}
+
+Table places_place {
+  id int [pk]
+  name varchar(200)
+}
+
+Table django_content_type {
+  id int [pk]
+  app_label varchar
+  model varchar
+}
+
+Table reviews_review {
+  id int [pk]
+  place_id int [ref: > places_place.id]
+  user_id int [ref: > auth_user.id]
+  rating smallint
+  text text
+  is_approved boolean
+  reported boolean
+  is_archived boolean
+  created_at datetime
+}
+
+Table reviews_reviewreport {
+  id int [pk]
+  review_id int [ref: > reviews_review.id]
+  reporter_id int [ref: > auth_user.id]
+  status varchar(20)
+  reason varchar(255)
+  created_at datetime
+}
+
+Table reviews_moderationlog {
+  id int [pk]
+  actor_id int [ref: > auth_user.id]
+  action varchar(40)
+  content_type_id int [ref: > django_content_type.id]
+  object_id int
+  created_at datetime
+}
+
+TableGroup "Reviews and Moderation" {
+  reviews_review
+  reviews_reviewreport
+  reviews_moderationlog
+}
+
+TableGroup "Django Internals" {
+  django_content_type
+}

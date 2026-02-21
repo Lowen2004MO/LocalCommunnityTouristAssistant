@@ -1,0 +1,47 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+left to right direction
+
+class User <<external>> {
+  id: int
+  username: varchar
+  email: varchar
+  is_active: boolean
+  date_joined: datetime
+}
+
+class Contribution <<model>> {
+  points: int
+  places_added: int
+  reviews_added: int
+  upheld_reports_count: int
+  review_restriction_active: bool
+  --
+  is_trusted(): bool
+  level_name(): str
+  level_badge_class(): str
+  next_level_name(): str | None
+  points_to_next_level(): int
+  level_progress_percent(): int
+}
+
+class AccountsViews <<controller>> {
+  login_view()
+  signup_view()
+  activate_account()
+  logout_view()
+  profile_view()
+  contributions_view()
+  delete_account()
+}
+
+class EmailService <<service>> {
+  send_activation_email()
+}
+
+User "1" -- "1" Contribution : owns
+AccountsViews ..> User
+AccountsViews ..> Contribution
+AccountsViews ..> EmailService
+@enduml

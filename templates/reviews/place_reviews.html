@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container py-4">
+  <h1>Reviews for {{ place.name }}</h1>
+  {% for review in reviews %}
+    <article class="mb-3">
+      <strong>{{ review.rating }}/5</strong>
+      <p class="mb-0">{{ review.text }}</p>
+    </article>
+  {% empty %}
+    <p>No reviews yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

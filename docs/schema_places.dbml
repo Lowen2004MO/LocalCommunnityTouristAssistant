@@ -1,0 +1,83 @@
+// Places Domain (simplified)
+
+Table django_content_type {
+  id int [pk]
+  app_label varchar
+  model varchar
+}
+
+Table auth_user {
+  id int [pk]
+  username varchar
+  email varchar
+}
+
+Table places_place {
+  id int [pk]
+  polymorphic_ctype_id int [ref: > django_content_type.id]
+  name varchar(200)
+  category varchar(20)
+  location_text varchar(255)
+  town_city varchar(100)
+  postcode varchar(20)
+  latitude decimal(9,6)
+  longitude decimal(9,6)
+  created_by_id int [ref: > auth_user.id]
+  moderation_status varchar(20)
+  is_approved boolean
+  is_archived boolean
+  created_at datetime
+}
+
+Table places_heritageplace {
+  place_ptr_id int [pk, ref: > places_place.id]
+  period varchar(100)
+  is_listed boolean
+  entry_fee decimal(6,2)
+}
+
+Table places_foodplace {
+  place_ptr_id int [pk, ref: > places_place.id]
+  cuisine varchar(100)
+  price_range smallint
+}
+
+Table places_activityplace {
+  place_ptr_id int [pk, ref: > places_place.id]
+  activity_type varchar(100)
+  min_age smallint
+}
+
+Table places_beachplace {
+  place_ptr_id int [pk, ref: > places_place.id]
+  dog_friendly boolean
+  water_quality varchar(50)
+}
+
+Table places_placeimage {
+  id int [pk]
+  place_id int [ref: > places_place.id]
+  image varchar
+  uploaded_at datetime
+}
+
+Table places_placelike {
+  id int [pk]
+  user_id int [ref: > auth_user.id]
+  place_id int [ref: > places_place.id]
+  created_at datetime
+}
+
+TableGroup "Places" {
+  places_place
+  places_heritageplace
+  places_foodplace
+  places_activityplace
+  places_beachplace
+  places_placeimage
+  places_placelike
+}
+
+TableGroup "Django Internals" {
+  django_content_type
+}

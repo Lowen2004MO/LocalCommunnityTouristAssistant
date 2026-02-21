@@ -1,0 +1,68 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0" version="29.4.0">
+  <diagram id="mvt-layered-integrated" name="MVT + Layered Integrated">
+    <mxGraphModel dx="1826" dy="1493" grid="0" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="0" pageScale="1" pageWidth="1200" pageHeight="900" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;align=left;" value="MVT Integrated Within Layered Architecture" vertex="1">
+          <mxGeometry height="30" width="520" x="44" y="-152" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#EEF2FF;align=left;spacingLeft=10;" value="Presentation Layer&#xa;- Templates (HTML)&#xa;- Static assets (CSS/JS)" vertex="1">
+          <mxGeometry height="120" width="980" x="110" y="-32" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#E0F2FE;align=left;spacingLeft=10;" value="Application Layer&#xa;- Views&#xa;- Forms&#xa;- URL routing" vertex="1">
+          <mxGeometry height="140" width="980" x="120" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#ECFDF3;align=left;spacingLeft=10;" value="Domain Layer&#xa;- Models&#xa;- Business rules&#xa;- Moderation workflows" vertex="1">
+          <mxGeometry height="140" width="980" x="132" y="514" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FEF3C7;align=left;spacingLeft=10;" value="Data Layer&#xa;- ORM&#xa;- PostgreSQL&#xa;- Media storage" vertex="1">
+          <mxGeometry height="110" width="980" x="135" y="738" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;align=center;" value="Templates" vertex="1">
+          <mxGeometry height="60" width="220" x="362" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;align=center;" value="Django Views" vertex="1">
+          <mxGeometry height="70" width="220" x="360" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;align=center;" value="Model (ORM + DB)" vertex="1">
+          <mxGeometry height="80" width="260" x="757" y="531" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="shape=umlActor;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;" value="User" vertex="1">
+          <mxGeometry height="80" width="40" x="230" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="40" edge="1" parent="1" source="30" style="endArrow=block;strokeColor=#111827;html=1;" target="21" value="HTTP request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="41" edge="1" parent="1" source="21" style="endArrow=block;strokeColor=#111827;html=1;" target="20" value="renders">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="42" edge="1" parent="1" source="21" style="endArrow=block;strokeColor=#111827;html=1;" target="22" value="ORM queries">
+          <mxGeometry relative="1" x="0.2112" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="43" edge="1" parent="1" source="22" style="endArrow=block;strokeColor=#111827;html=1;" target="20" value="data">
+          <mxGeometry relative="1" x="0.3195" y="8" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="44" edge="1" parent="1" source="20" style="endArrow=block;strokeColor=#111827;html=1;" target="30" value="HTML response">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="50" edge="1" parent="1" style="endArrow=block;strokeColor=#9CA3AF;html=1;" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="751.995882352941" y="91" as="sourcePoint" />
+            <mxPoint x="757.2164705882351" y="233" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="51" edge="1" parent="1" source="11" style="endArrow=block;strokeColor=#9CA3AF;html=1;" target="12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="52" edge="1" parent="1" source="12" style="endArrow=block;strokeColor=#9CA3AF;html=1;" target="13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

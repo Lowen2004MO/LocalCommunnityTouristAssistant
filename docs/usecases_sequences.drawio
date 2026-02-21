@@ -1,0 +1,301 @@
+<mxfile host="app.diagrams.net" modified="2026-02-05T00:00:00.000Z" agent="Codex" version="20.8.16" type="device">
+  <diagram id="usecase-overview" name="Use Case Overview">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="Community Tourist Assistant" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="110" width="480" height="420" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="Guest" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="60" y="140" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="Registered User" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="60" y="260" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="Admin / Moderator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="60" y="390" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="Browse &amp; Search Places" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="320" y="150" width="200" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="View Place Details" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="320" y="220" width="200" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="Add Place (Submit)" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="320" y="290" width="200" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="Add Review" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="540" y="220" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="Like / Save Place" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="540" y="150" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="Report Review" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="540" y="290" width="160" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="Moderate Content" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="420" y="380" width="200" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="" style="endArrow=none;strokeColor=#111827;" edge="1" parent="1" source="3" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="" style="endArrow=none;strokeColor=#111827;" edge="1" parent="1" source="3" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="" style="endArrow=none;strokeColor=#111827;" edge="1" parent="1" source="4" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="" style="endArrow=none;strokeColor=#111827;" edge="1" parent="1" source="4" target="7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="" style="endArrow=none;strokeColor=#111827;" edge="1" parent="1" source="4" target="8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="" style="endArrow=none;strokeColor=#111827;" edge="1" parent="1" source="4" target="9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="" style="endArrow=none;strokeColor=#111827;" edge="1" parent="1" source="4" target="10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="" style="endArrow=none;strokeColor=#111827;" edge="1" parent="1" source="4" target="11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="" style="endArrow=none;strokeColor=#111827;" edge="1" parent="1" source="5" target="12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq-browse" name="Sequence - Browse/Search">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" background="#ffffff">
+      <root>
+        <mxCell id="30"/>
+        <mxCell id="31" parent="30"/>
+        <mxCell id="32" value="User" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="31">
+          <mxGeometry x="60" y="60" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="33" value="Search Page" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="31">
+          <mxGeometry x="260" y="60" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="PlacesView" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="31">
+          <mxGeometry x="480" y="60" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="Database" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="31">
+          <mxGeometry x="700" y="60" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value="Enter query + filters" style="endArrow=block;strokeColor=#111827;" edge="1" parent="31" source="32" target="33">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="GET /places/search" style="endArrow=block;strokeColor=#111827;" edge="1" parent="31" source="33" target="34">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="38" value="Query places + ratings" style="endArrow=block;strokeColor=#111827;" edge="1" parent="31" source="34" target="35">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="Results" style="endArrow=block;strokeColor=#111827;" edge="1" parent="31" source="35" target="34">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="40" value="Render results" style="endArrow=block;strokeColor=#111827;" edge="1" parent="31" source="34" target="33">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="View list" style="endArrow=block;strokeColor=#111827;" edge="1" parent="31" source="33" target="32">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq-detail" name="Sequence - View Detail">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" background="#ffffff">
+      <root>
+        <mxCell id="60"/>
+        <mxCell id="61" parent="60"/>
+        <mxCell id="62" value="User" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="61">
+          <mxGeometry x="60" y="60" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="63" value="Place Detail Page" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="61">
+          <mxGeometry x="260" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="64" value="PlaceDetailView" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="61">
+          <mxGeometry x="480" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="65" value="Database" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="61">
+          <mxGeometry x="720" y="60" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="66" value="Select place" style="endArrow=block;strokeColor=#111827;" edge="1" parent="61" source="62" target="63">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="67" value="GET /places/{id}" style="endArrow=block;strokeColor=#111827;" edge="1" parent="61" source="63" target="64">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="68" value="Load place + reviews" style="endArrow=block;strokeColor=#111827;" edge="1" parent="61" source="64" target="65">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="69" value="Place data" style="endArrow=block;strokeColor=#111827;" edge="1" parent="61" source="65" target="64">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="70" value="Render detail view" style="endArrow=block;strokeColor=#111827;" edge="1" parent="61" source="64" target="63">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="71" value="View details" style="endArrow=block;strokeColor=#111827;" edge="1" parent="61" source="63" target="62">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq-add-place" name="Sequence - Add Place">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" background="#ffffff">
+      <root>
+        <mxCell id="90"/>
+        <mxCell id="91" parent="90"/>
+        <mxCell id="92" value="User" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="91">
+          <mxGeometry x="60" y="60" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="93" value="Add Place Page" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="91">
+          <mxGeometry x="260" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="94" value="AddPlaceView" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="91">
+          <mxGeometry x="480" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="95" value="Database" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="91">
+          <mxGeometry x="720" y="60" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="96" value="Fill form + upload images" style="endArrow=block;strokeColor=#111827;" edge="1" parent="91" source="92" target="93">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="97" value="POST /places/add" style="endArrow=block;strokeColor=#111827;" edge="1" parent="91" source="93" target="94">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="98" value="Validate + geocode + save" style="endArrow=block;strokeColor=#111827;" edge="1" parent="91" source="94" target="95">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="99" value="Created (pending)" style="endArrow=block;strokeColor=#111827;" edge="1" parent="91" source="95" target="94">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="100" value="Redirect success" style="endArrow=block;strokeColor=#111827;" edge="1" parent="91" source="94" target="93">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="101" value="See confirmation" style="endArrow=block;strokeColor=#111827;" edge="1" parent="91" source="93" target="92">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq-review-report" name="Sequence - Review + Report">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" background="#ffffff">
+      <root>
+        <mxCell id="120"/>
+        <mxCell id="121" parent="120"/>
+        <mxCell id="122" value="User" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="121">
+          <mxGeometry x="60" y="60" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="123" value="Place Detail Page" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="121">
+          <mxGeometry x="260" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="124" value="PlaceDetailView" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="121">
+          <mxGeometry x="480" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="125" value="Database" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="121">
+          <mxGeometry x="720" y="60" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="126" value="Submit review" style="endArrow=block;strokeColor=#111827;" edge="1" parent="121" source="122" target="123">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="127" value="POST review" style="endArrow=block;strokeColor=#111827;" edge="1" parent="121" source="123" target="124">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="128" value="Validate + save review" style="endArrow=block;strokeColor=#111827;" edge="1" parent="121" source="124" target="125">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="129" value="Review saved" style="endArrow=block;strokeColor=#111827;" edge="1" parent="121" source="125" target="124">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="130" value="Report review" style="endArrow=block;strokeColor=#111827;" edge="1" parent="121" source="122" target="123">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="131" value="POST report" style="endArrow=block;strokeColor=#111827;" edge="1" parent="121" source="123" target="124">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="132" value="Create report" style="endArrow=block;strokeColor=#111827;" edge="1" parent="121" source="124" target="125">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq-like" name="Sequence - Like/Save">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" background="#ffffff">
+      <root>
+        <mxCell id="150"/>
+        <mxCell id="151" parent="150"/>
+        <mxCell id="152" value="User" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="151">
+          <mxGeometry x="60" y="60" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="153" value="Place Detail Page" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="151">
+          <mxGeometry x="260" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="154" value="ToggleLikeView" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="151">
+          <mxGeometry x="480" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="155" value="Database" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="151">
+          <mxGeometry x="720" y="60" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="156" value="Click like" style="endArrow=block;strokeColor=#111827;" edge="1" parent="151" source="152" target="153">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="157" value="POST /like" style="endArrow=block;strokeColor=#111827;" edge="1" parent="151" source="153" target="154">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="158" value="Create/delete like" style="endArrow=block;strokeColor=#111827;" edge="1" parent="151" source="154" target="155">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="159" value="Return status" style="endArrow=block;strokeColor=#111827;" edge="1" parent="151" source="155" target="154">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="160" value="Update UI" style="endArrow=block;strokeColor=#111827;" edge="1" parent="151" source="154" target="153">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="seq-moderation" name="Sequence - Moderation">
+    <mxGraphModel dx="1000" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="700" background="#ffffff">
+      <root>
+        <mxCell id="180"/>
+        <mxCell id="181" parent="180"/>
+        <mxCell id="182" value="Admin" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="181">
+          <mxGeometry x="60" y="60" width="120" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="183" value="Admin Panel" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="181">
+          <mxGeometry x="260" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="184" value="Admin Views" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="181">
+          <mxGeometry x="480" y="60" width="180" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="185" value="Database" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#F3F4F6;" vertex="1" parent="181">
+          <mxGeometry x="720" y="60" width="160" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="186" value="Open moderation queue" style="endArrow=block;strokeColor=#111827;" edge="1" parent="181" source="182" target="183">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="187" value="GET pending items" style="endArrow=block;strokeColor=#111827;" edge="1" parent="181" source="183" target="184">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="188" value="Query pending content" style="endArrow=block;strokeColor=#111827;" edge="1" parent="181" source="184" target="185">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="189" value="Return queue" style="endArrow=block;strokeColor=#111827;" edge="1" parent="181" source="185" target="184">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="190" value="Approve/Reject/Archive" style="endArrow=block;strokeColor=#111827;" edge="1" parent="181" source="182" target="183">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="191" value="Update status + log action" style="endArrow=block;strokeColor=#111827;" edge="1" parent="181" source="183" target="184">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="192" value="Persist change + audit log" style="endArrow=block;strokeColor=#111827;" edge="1" parent="181" source="184" target="185">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,148 @@
+// dbdiagram.io schema for Community Tourist Assistant (Django apps)
+// Generated from Django models (app tables + minimal auth/contenttypes stubs)
+
+Table auth_user {
+  id int [pk]
+  username varchar
+  email varchar
+}
+
+Table django_content_type {
+  id int [pk]
+  app_label varchar
+  model varchar
+}
+
+Table accounts_contribution {
+  id int [pk]
+  user_id int [unique, ref: > auth_user.id]
+  places_added int
+  reviews_added int
+  points int
+  upheld_reports_count int
+  review_restriction_active boolean
+}
+
+Table places_place {
+  id int [pk]
+  polymorphic_ctype_id int [ref: > django_content_type.id]
+  name varchar(200)
+  description text
+  category varchar(20)
+  location_text varchar(255)
+  address_line_1 varchar(255)
+  address_line_2 varchar(255)
+  town_city varchar(100)
+  postcode varchar(20)
+  website_url varchar
+  phone_number varchar(30)
+  accessibility_info text
+  transport_info text
+  parking_info varchar(255)
+  best_time_to_visit varchar(100)
+  child_friendly boolean
+  pet_friendly boolean
+  estimated_visit_minutes int
+  opening_days varchar(120)
+  opening_time time
+  closing_time time
+  latitude decimal(9,6)
+  longitude decimal(9,6)
+  created_by_id int [ref: > auth_user.id]
+  archived_by_id int [ref: > auth_user.id]
+  moderation_status varchar(20)
+  is_approved boolean
+  is_archived boolean
+  archived_at datetime
+  created_at datetime
+}
+
+Table places_heritageplace {
+  place_ptr_id int [pk, ref: > places_place.id]
+  period varchar(100)
+  is_listed boolean
+  entry_fee decimal(6,2)
+  guided_tours_available boolean
+}
+
+Table places_foodplace {
+  place_ptr_id int [pk, ref: > places_place.id]
+  cuisine varchar(100)
+  price_range smallint
+  vegetarian_options boolean
+  vegan_options boolean
+  takeaway_available boolean
+}
+
+Table places_activityplace {
+  place_ptr_id int [pk, ref: > places_place.id]
+  activity_type varchar(100)
+  min_age smallint
+  duration_minutes int
+  booking_required boolean
+}
+
+Table places_beachplace {
+  place_ptr_id int [pk, ref: > places_place.id]
+  dog_friendly boolean
+  lifeguard_present boolean
+  water_quality varchar(50)
+  facilities_available boolean
+}
+
+Table places_placeimage {
+  id int [pk]
+  place_id int [ref: > places_place.id]
+  image varchar
+  uploaded_at datetime
+}
+
+Table places_placelike {
+  id int [pk]
+  user_id int [ref: > auth_user.id]
+  place_id int [ref: > places_place.id]
+  created_at datetime
+}
+
+Table reviews_review {
+  id int [pk]
+  place_id int [ref: > places_place.id]
+  user_id int [ref: > auth_user.id]
+  text text
+  rating smallint
+  is_approved boolean
+  reported boolean
+  report_reason varchar(255)
+  moderation_penalty_applied boolean
+  is_archived boolean
+  archived_at datetime
+  archived_by_id int [ref: > auth_user.id]
+  created_at datetime
+}
+
+Table reviews_reviewreport {
+  id int [pk]
+  review_id int [ref: > reviews_review.id]
+  reporter_id int [ref: > auth_user.id]
+  reason varchar(255)
+  status varchar(20)
+  created_at datetime
+}
+
+Table reviews_moderationlog {
+  id int [pk]
+  actor_id int [ref: > auth_user.id]
+  action varchar(40)
+  content_type_id int [ref: > django_content_type.id]
+  object_id int
+  notes text
+  created_at datetime
+}
+
+Table reviews_rating {
+  id int [pk]
+  place_id int [ref: > places_place.id]
+  user_id int [ref: > auth_user.id]
+  score smallint
+  created_at datetime
+}

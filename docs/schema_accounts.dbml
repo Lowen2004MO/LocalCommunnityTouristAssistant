@@ -1,0 +1,26 @@
+// Accounts and Identity (simplified)
+// Passwords are stored as salted hashes in auth_user.password (Django default).
+
+Table auth_user {
+  id int [pk]
+  username varchar
+  email varchar
+  password varchar // salted hash
+  is_active boolean
+  date_joined datetime
+}
+
+Table accounts_contribution {
+  id int [pk]
+  user_id int [unique, ref: > auth_user.id]
+  points int
+  places_added int
+  reviews_added int
+  upheld_reports_count int
+  review_restriction_active boolean
+}
+
+TableGroup "Accounts" {
+  auth_user
+  accounts_contribution
+}

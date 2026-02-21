@@ -1,0 +1,64 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+left to right direction
+
+class User <<external>> {
+  id: int
+  username: varchar
+}
+
+class Place <<model>> {
+  name: CharField
+  description: TextField
+  category: Choice
+  location_text: CharField
+  town_city: CharField
+  postcode: CharField
+  latitude: Decimal
+  longitude: Decimal
+  moderation_status: Choice
+  is_approved: bool
+  is_archived: bool
+  --
+  likes_count(): int
+  average_rating(): float | None
+  has_opening_hours(): bool
+  supports_opening_hours(): bool
+  opening_days_display(): str
+  is_open_now(): bool | None
+}
+
+class PlaceImage <<model>> {
+  image: ImageField
+  uploaded_at: datetime
+}
+
+class PlaceLike <<model>> {
+  created_at: datetime
+}
+
+class PlaceForm <<form>>
+class PlaceOpeningHoursForm <<form>>
+
+class PlaceDetailView <<controller>>
+class AddPlaceView <<controller>>
+class SearchPlacesView <<controller>>
+class EditOpeningHoursView <<controller>>
+class ToggleLikeView <<controller>>
+
+class GeocodingService <<service>> {
+  geocode_location(query)
+}
+
+User "1" -- "*" PlaceLike : likes
+Place "1" -- "*" PlaceLike
+Place "1" -- "*" PlaceImage
+
+PlaceDetailView ..> Place
+SearchPlacesView ..> Place
+AddPlaceView ..> PlaceForm
+AddPlaceView ..> GeocodingService
+EditOpeningHoursView ..> PlaceOpeningHoursForm
+ToggleLikeView ..> PlaceLike
+@enduml

@@ -1,0 +1,83 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+
+class PolymorphicModel
+
+class Place {
+  +name: CharField
+  +description: TextField
+  +category: Choice
+  +location_text: CharField
+  +address_line_1: CharField
+  +address_line_2: CharField
+  +town_city: CharField
+  +postcode: CharField
+  +website_url: URLField
+  +phone_number: CharField
+  +accessibility_info: TextField
+  +transport_info: TextField
+  +parking_info: CharField
+  +best_time_to_visit: CharField
+  +child_friendly: Boolean
+  +pet_friendly: Boolean
+  +estimated_visit_minutes: PositiveInt
+  +opening_days: CharField
+  +opening_time: TimeField
+  +closing_time: TimeField
+  +latitude: DecimalField
+  +longitude: DecimalField
+  +created_by: FK(User)
+  +archived_by: FK(User)
+  +moderation_status: Choice
+  +is_approved: Boolean
+  +is_archived: Boolean
+  +archived_at: DateTime
+  +created_at: DateTime
+  --
+  +likes_count(): int
+  +average_rating(): float | None
+  +has_opening_hours(): bool
+  +supports_opening_hours(): bool
+  +opening_days_display(): str
+  +is_open_now(): bool | None
+  +save(): None
+  +__str__(): str
+}
+
+class HeritagePlace {
+  +period: CharField
+  +is_listed: Boolean
+  +entry_fee: DecimalField
+  +guided_tours_available: Boolean
+}
+
+class FoodPlace {
+  +cuisine: CharField
+  +price_range: PositiveSmallInt
+  +vegetarian_options: Boolean
+  +vegan_options: Boolean
+  +takeaway_available: Boolean
+}
+
+class ActivityPlace {
+  +activity_type: CharField
+  +min_age: PositiveSmallInt
+  +duration_minutes: PositiveInt
+  +booking_required: Boolean
+}
+
+class BeachPlace {
+  +dog_friendly: Boolean
+  +lifeguard_present: Boolean
+  +water_quality: CharField
+  +facilities_available: Boolean
+}
+
+PolymorphicModel <|-- Place
+Place <|-- HeritagePlace
+Place <|-- FoodPlace
+Place <|-- ActivityPlace
+Place <|-- BeachPlace
+
+@enduml

@@ -1,0 +1,58 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+left to right direction
+
+class User <<external>> {
+  id: int
+  username: varchar
+}
+
+class Place <<external>> {
+  id: int
+  name: varchar
+}
+
+class Review <<model>> {
+  rating: smallint
+  text: text
+  is_approved: bool
+  reported: bool
+  is_archived: bool
+  created_at: datetime
+}
+
+class ReviewReport <<model>> {
+  reason: varchar
+  status: Choice
+  created_at: datetime
+}
+
+class ModerationLog <<model>> {
+  action: Choice
+  object_id: int
+  created_at: datetime
+}
+
+class ReviewForm <<form>>
+
+class ReviewViews <<controller>> {
+  place_reviews()
+  add_review()
+  report_review()
+}
+
+class ModerationService <<service>> {
+  log_moderation_action()
+}
+
+Place "1" -- "*" Review
+User "1" -- "*" Review
+Review "1" -- "*" ReviewReport
+User "1" -- "*" ReviewReport
+
+ReviewViews ..> ReviewForm
+ReviewViews ..> Review
+ReviewViews ..> ReviewReport
+ModerationService ..> ModerationLog
+@enduml

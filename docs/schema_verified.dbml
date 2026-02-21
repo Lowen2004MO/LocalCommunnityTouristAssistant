@@ -1,0 +1,148 @@
+// dbdiagram.io schema for Community Tourist Assistant
+// Auto-generated from PostgreSQL (verified)
+
+Table accounts_contribution {
+  id bigint [pk]
+  places_added integer [not null]
+  reviews_added integer [not null]
+  user_id integer [not null, ref: > auth_user.id]
+  points integer [not null]
+  review_restriction_active boolean [not null]
+  upheld_reports_count integer [not null]
+}
+
+Table auth_user {
+  id integer [pk]
+  password varchar(128) [not null]
+  last_login datetime
+  is_superuser boolean [not null]
+  username varchar(150) [not null]
+  first_name varchar(150) [not null]
+  last_name varchar(150) [not null]
+  email varchar(254) [not null]
+  is_staff boolean [not null]
+  is_active boolean [not null]
+  date_joined datetime [not null]
+}
+
+Table django_content_type {
+  id integer [pk]
+  app_label varchar(100) [not null]
+  model varchar(100) [not null]
+}
+
+Table places_activityplace {
+  place_ptr_id bigint [pk, ref: > places_place.id]
+  activity_type varchar(100) [not null]
+  min_age smallint
+  duration_minutes integer
+  booking_required boolean [not null]
+}
+
+Table places_beachplace {
+  place_ptr_id bigint [pk, ref: > places_place.id]
+  dog_friendly boolean [not null]
+  lifeguard_present boolean [not null]
+  water_quality varchar(50) [not null]
+  facilities_available boolean [not null]
+}
+
+Table places_foodplace {
+  place_ptr_id bigint [pk, ref: > places_place.id]
+  cuisine varchar(100) [not null]
+  price_range smallint [not null]
+  vegetarian_options boolean [not null]
+  vegan_options boolean [not null]
+  takeaway_available boolean [not null]
+}
+
+Table places_heritageplace {
+  place_ptr_id bigint [pk, ref: > places_place.id]
+  period varchar(100) [not null]
+  is_listed boolean [not null]
+  entry_fee decimal(6,2)
+  guided_tours_available boolean [not null]
+}
+
+Table places_place {
+  id bigint [pk]
+  name varchar(200) [not null]
+  description text [not null]
+  category varchar(20) [not null]
+  latitude decimal(9,6)
+  longitude decimal(9,6)
+  is_approved boolean [not null]
+  created_at datetime [not null]
+  created_by_id integer [ref: > auth_user.id]
+  location_text varchar(255) [not null]
+  polymorphic_ctype_id integer [ref: > django_content_type.id]
+  moderation_status varchar(20) [not null]
+  closing_time time
+  opening_days varchar(120) [not null]
+  opening_time time
+  accessibility_info text [not null]
+  address_line_1 varchar(255) [not null]
+  address_line_2 varchar(255) [not null]
+  best_time_to_visit varchar(100) [not null]
+  child_friendly boolean [not null]
+  estimated_visit_minutes integer
+  parking_info varchar(255) [not null]
+  pet_friendly boolean [not null]
+  phone_number varchar(30) [not null]
+  postcode varchar(20) [not null]
+  town_city varchar(100) [not null]
+  transport_info text [not null]
+  website_url varchar(200) [not null]
+  archived_at datetime
+  archived_by_id integer [ref: > auth_user.id]
+  is_archived boolean [not null]
+}
+
+Table places_placeimage {
+  id bigint [pk]
+  image varchar(100) [not null]
+  uploaded_at datetime [not null]
+  place_id bigint [not null, ref: > places_place.id]
+}
+
+Table places_placelike {
+  id bigint [pk]
+  created_at datetime [not null]
+  place_id bigint [not null, ref: > places_place.id]
+  user_id integer [not null, ref: > auth_user.id]
+}
+
+Table reviews_moderationlog {
+  id bigint [pk]
+  action varchar(40) [not null]
+  object_id integer [not null]
+  notes text [not null]
+  created_at datetime [not null]
+  actor_id integer [ref: > auth_user.id]
+  content_type_id integer [not null, ref: > django_content_type.id]
+}
+
+Table reviews_review {
+  id bigint [pk]
+  text text [not null]
+  is_approved boolean [not null]
+  created_at datetime [not null]
+  place_id bigint [not null, ref: > places_place.id]
+  user_id integer [ref: > auth_user.id]
+  rating smallint [not null]
+  report_reason varchar(255) [not null]
+  reported boolean [not null]
+  moderation_penalty_applied boolean [not null]
+  archived_at datetime
+  archived_by_id integer [ref: > auth_user.id]
+  is_archived boolean [not null]
+}
+
+Table reviews_reviewreport {
+  id bigint [pk]
+  reason varchar(255) [not null]
+  status varchar(20) [not null]
+  created_at datetime [not null]
+  reporter_id integer [not null, ref: > auth_user.id]
+  review_id bigint [not null, ref: > reviews_review.id]
+}

@@ -1,0 +1,43 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36 Edg/144.0.0.0" version="29.4.0">
+  <diagram id="mvt-ui-dataflow" name="MVT UI Data Flow">
+    <mxGraphModel dx="1826" dy="1093" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;align=left;" value="User Interface Data Flow (Django MVT)" vertex="1">
+          <mxGeometry height="30" width="520" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#EEF2FF;align=left;spacingLeft=10;" value="Templates (View)&#xa;- Login&#xa;- Signup&#xa;- Profile&#xa;- Search&#xa;- Place detail&#xa;- Add place" vertex="1">
+          <mxGeometry height="360" width="240" x="140" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#E0F2FE;align=left;spacingLeft=10;" value="Views (Controller)&#xa;- Auth views&#xa;- Place views&#xa;- Search views&#xa;- Review views&#xa;- Moderation views" vertex="1">
+          <mxGeometry height="360" width="260" x="450" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#ECFDF3;align=left;spacingLeft=10;" value="Model (ORM)&#xa;- User / Contribution&#xa;- Place (polymorphic)&#xa;- PlaceImage&#xa;- Review / ReviewReport&#xa;- ModerationLog" vertex="1">
+          <mxGeometry height="360" width="280" x="870" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FEF3C7;align=left;spacingLeft=10;" value="Persistence Layer&#xa;- PostgreSQL&#xa;- Media storage (images)" vertex="1">
+          <mxGeometry height="200" width="240" x="1320" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="shape=umlActor;whiteSpace=wrap;html=1;strokeColor=#111827;fillColor=#FFFFFF;" value="User" vertex="1">
+          <mxGeometry height="80" width="40" x="40" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="30" edge="1" parent="1" source="20" style="endArrow=block;strokeColor=#111827;html=1;" target="11" value="HTTP request">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="31" edge="1" parent="1" source="11" style="endArrow=block;strokeColor=#111827;html=1;" target="10" value="render HTML">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="32" edge="1" parent="1" source="11" style="endArrow=block;strokeColor=#111827;html=1;" target="12" value="ORM queries / results">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="33" edge="1" parent="1" source="12" style="endArrow=block;strokeColor=#111827;html=1;" target="13" value="persist / fetch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="34" edge="1" parent="1" source="10" style="endArrow=block;strokeColor=#111827;html=1;" target="20" value="HTML response">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
